@@ -2,22 +2,22 @@ package com.example.employeemanagement.dto;
 
 public class EmployeeDTO {
 
-    private int id;
+    private Integer id;
     private String name;
     private String department;
 
     public EmployeeDTO(){
 
     }
-    public EmployeeDTO(int id,String name, String department){
+    public EmployeeDTO(Integer id,String name, String department){
         this.id = id;
         this.name = name;
         this.department=department;
     }
-    public int getId(){
+    public Integer getId(){
         return id;
     }
-    public void setId(int id){
+    public void setId(Integer id){
         this.id=id;
     }
     public String getName(){
