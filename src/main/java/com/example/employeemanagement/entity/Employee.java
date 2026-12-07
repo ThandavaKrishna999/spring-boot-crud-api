@@ -1,4 +1,5 @@
 package com.example.employeemanagement.entity;
+import com.example.employeemanagement.Department;
 import jakarta.persistence.*;
 
 @Entity
@@ -10,12 +11,14 @@ public class Employee {
 
     private String name;
 
-    private String department;
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
 
     public Employee() {
     }
 
-    public Employee(Integer id, String name, String department) {
+    public Employee(Integer id, String name, Department department) {
         this.id = id;
         this.name = name;
         this.department = department;
@@ -37,11 +40,12 @@ public class Employee {
         this.name = name;
     }
 
-    public String getDepartment() {
+    public Department getDepartment() {
         return department;
     }
 
-    public void setDepartment(String department) {
+    public void setDepartment(Department department) {
         this.department = department;
     }
 }
+

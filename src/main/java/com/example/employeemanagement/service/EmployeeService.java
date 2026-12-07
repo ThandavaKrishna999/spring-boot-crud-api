@@ -3,7 +3,9 @@ package com.example.employeemanagement.service;
 import com.example.employeemanagement.dto.EmployeeDTO;
 import com.example.employeemanagement.entity.Employee;
 import com.example.employeemanagement.exception.EmployeeNotFoundException;
+import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.repository.EmployeeRepository;
+import com.example.employeemanagement.Department;
 import org.springframework.stereotype.Service;
 import java.util.Collection;
 import java.util.List;
@@ -12,9 +14,11 @@ import java.util.List;
 public class EmployeeService {
 
     private final EmployeeRepository employeeRepository;
+    private final DepartmentRepository departmentRepository;
 
-    public EmployeeService(EmployeeRepository employeeRepository) {
+    public EmployeeService(EmployeeRepository employeeRepository, DepartmentRepository departmentRepository) {
         this.employeeRepository = employeeRepository;
+        this.departmentRepository =departmentRepository;
     }
 
     // Convert Entity to DTO
@@ -22,7 +26,7 @@ public class EmployeeService {
         return new EmployeeDTO(
                 employee.getId(),
                 employee.getName(),
-                employee.getDepartment()
+                employee.getDepartment().getId()
         );
     }
 
@@ -32,7 +36,9 @@ public class EmployeeService {
         Employee employee = new Employee();
 
         employee.setName(employeeDTO.getName());
-        employee.setDepartment(employeeDTO.getDepartment());
+
+        Department department = departmentRepository.findById(employeeDTO.getDepartmentId()).orElseThrow();
+        employee.setDepartment(department);
 
         Employee savedEmployee = employeeRepository.save(employee);
 
@@ -61,12 +67,11 @@ public class EmployeeService {
     // Update Employee
     public void updateEmployee(int id, EmployeeDTO employeeDTO) {
 
-        Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new EmployeeNotFoundException((long) id));
 
+        Employee employee = employeeRepository.findById(id).orElseThrow(() ->new EmployeeNotFoundException((long) id));
         employee.setName(employeeDTO.getName());
-        employee.setDepartment(employeeDTO.getDepartment());
-
+        Department department = departmentRepository.findById(employeeDTO.getDepartmentId()).orElseThrow( () -> new RuntimeException("Department not found"));
+        employee.setDepartment(department);
         employeeRepository.save(employee);
     }
 
