@@ -1,9 +1,16 @@
 package com.example.employeemanagement.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 public class EmployeeDTO {
 
     private Integer id;
+    @NotBlank
+    @Size(min = 2, max = 50)
     private String name;
+    @NotNull
     private Integer departmentId;
 
     public EmployeeDTO(){

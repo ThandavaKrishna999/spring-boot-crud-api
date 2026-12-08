@@ -1,6 +1,6 @@
 # Employee Management REST API
 
-A RESTful API built using Java and Spring Boot to perform CRUD operations on employee records, with PostgreSQL for persistent data storage.
+A REST API built using Java and Spring Boot to manage employee records, with PostgreSQL for data storage.
 
 ## Technologies Used
 
@@ -20,8 +20,11 @@ A RESTful API built using Java and Spring Boot to perform CRUD operations on emp
 - PostgreSQL database integration.
 - Layered architecture.
 - DTO-based data transfer.
+- Employee and Department relationship.
+- Input validation.
 - Custom exception handling.
-- Appropriate HTTP status codes.
+- Proper HTTP status codes.
+- Transaction management.
 
 ## Project Structure
 
@@ -52,9 +55,9 @@ Base URL: `http://localhost:8080`
 
 1. Install PostgreSQL.
 2. Create a database named `employee_management`.
-3. Configure your database credentials in `application.properties` using `application.properties.example` as a template.
+3. Configure your database credentials in `application.properties` using `application.properties.example` as a reference.
 
-**Note:** The actual `application.properties` file is excluded from GitHub to protect credentials.
+**Note:** The actual `application.properties` file is excluded from GitHub to protect database credentials.
 
 ## Run Locally
 
@@ -76,24 +79,10 @@ The application runs at `http://localhost:8080`.
 ## Architecture
 
 ```text
-Client → Controller → Service → Repository
-                              ↓
-                     Spring Data JPA
-                              ↓
-                          Hibernate
-                              ↓
-                         PostgreSQL
+Client → Controller → Service → Repository → Database
 ```
-
-## Future Improvements
-
-- Input validation
-- Entity relationships
-- Pagination and sorting
-- Unit and integration testing
-- Spring Security
 
 ---
 
 **Project:** Employee Management REST API  
-**Purpose:** Backend development practice using Java and Spring Boot.
+**Purpose:** Practising backend development with Java and Spring Boot.

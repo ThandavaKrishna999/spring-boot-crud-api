@@ -7,6 +7,8 @@ import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.repository.EmployeeRepository;
 import com.example.employeemanagement.Department;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.Collection;
 import java.util.List;
 
@@ -31,6 +33,7 @@ public class EmployeeService {
     }
 
     // Add Employee
+    @Transactional
     public EmployeeDTO addEmployee(EmployeeDTO employeeDTO) {
 
         Employee employee = new Employee();
@@ -46,6 +49,7 @@ public class EmployeeService {
     }
 
     // Get All Employees
+    @Transactional(readOnly = true)
     public Collection<EmployeeDTO> getAllEmployees() {
 
         List<Employee> employees = employeeRepository.findAll();
@@ -56,6 +60,7 @@ public class EmployeeService {
     }
 
     // Get Employee By ID
+    @Transactional(readOnly = true)
     public EmployeeDTO getEmployeeById(int id) {
 
         Employee employee = employeeRepository.findById(id)
@@ -65,6 +70,7 @@ public class EmployeeService {
     }
 
     // Update Employee
+    @Transactional
     public void updateEmployee(int id, EmployeeDTO employeeDTO) {
 
 
@@ -76,6 +82,7 @@ public class EmployeeService {
     }
 
     // Delete Employee
+    @Transactional
     public void deleteEmployee(int id) {
 
         if (!employeeRepository.existsById(id)) {

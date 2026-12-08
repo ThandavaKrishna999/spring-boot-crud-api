@@ -3,6 +3,7 @@ package com.example.employeemanagement.controller;
 import com.example.employeemanagement.dto.EmployeeDTO;
 import com.example.employeemanagement.service.EmployeeService;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -30,7 +31,7 @@ public class EmployeeController {
     }
 
     @PostMapping("/employees")
-    public ResponseEntity<EmployeeDTO> addEmployee(@RequestBody EmployeeDTO employee) {
+    public ResponseEntity<EmployeeDTO> addEmployee(@Valid @RequestBody EmployeeDTO employee) {
 
         EmployeeDTO savedEmployee = employeeService.addEmployee(employee);
 
@@ -45,7 +46,7 @@ public class EmployeeController {
     @PutMapping("/employees/{id}")
     public ResponseEntity<EmployeeDTO> updateEmployee(
             @PathVariable int id,
-            @RequestBody EmployeeDTO employee) {
+            @Valid @RequestBody EmployeeDTO employee) {
 
         employee.setId(id);
         employeeService.updateEmployee(id, employee);
