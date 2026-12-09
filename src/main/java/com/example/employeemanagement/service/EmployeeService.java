@@ -2,6 +2,7 @@ package com.example.employeemanagement.service;
 
 import com.example.employeemanagement.dto.EmployeeDTO;
 import com.example.employeemanagement.entity.Employee;
+import com.example.employeemanagement.exception.DepartmentNotFoundException;
 import com.example.employeemanagement.exception.EmployeeNotFoundException;
 import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.repository.EmployeeRepository;
@@ -40,7 +41,7 @@ public class EmployeeService {
 
         employee.setName(employeeDTO.getName());
 
-        Department department = departmentRepository.findById(employeeDTO.getDepartmentId()).orElseThrow();
+        Department department = departmentRepository.findById(employeeDTO.getDepartmentId()).orElseThrow(() -> new DepartmentNotFoundException((long) employeeDTO.getDepartmentId()));
         employee.setDepartment(department);
 
         Employee savedEmployee = employeeRepository.save(employee);
@@ -54,14 +55,17 @@ public class EmployeeService {
 
         List<Employee> employees = employeeRepository.findAll();
 
+
         return employees.stream()
                 .map(this::convertToDTO)
                 .toList();
+
     }
 
     // Get Employee By ID
     @Transactional(readOnly = true)
     public EmployeeDTO getEmployeeById(int id) {
+
 
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException((long) id));
@@ -76,7 +80,7 @@ public class EmployeeService {
 
         Employee employee = employeeRepository.findById(id).orElseThrow(() ->new EmployeeNotFoundException((long) id));
         employee.setName(employeeDTO.getName());
-        Department department = departmentRepository.findById(employeeDTO.getDepartmentId()).orElseThrow( () -> new RuntimeException("Department not found"));
+        Department department = departmentRepository.findById(employeeDTO.getDepartmentId()).orElseThrow( () -> new DepartmentNotFoundException((long) employeeDTO.getDepartmentId()));
         employee.setDepartment(department);
         employeeRepository.save(employee);
     }

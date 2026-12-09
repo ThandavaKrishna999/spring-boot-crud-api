@@ -1,8 +1,8 @@
 # Employee Management REST API
 
-A REST API built using Java and Spring Boot to manage employee records, with PostgreSQL for data storage.
+A simple REST API built with Java and Spring Boot to manage employee records. It uses PostgreSQL to store employee data.
 
-## Technologies Used
+## Technologies
 
 - Java
 - Spring Boot
@@ -15,16 +15,15 @@ A REST API built using Java and Spring Boot to manage employee records, with Pos
 
 ## Features
 
-- Create, retrieve, update and delete employees.
+- Create, view, update and delete employees.
+- Store employee data in PostgreSQL.
 - Automatic ID generation.
-- PostgreSQL database integration.
-- Layered architecture.
-- DTO-based data transfer.
-- Employee and Department relationship.
-- Input validation.
-- Custom exception handling.
-- Proper HTTP status codes.
-- Transaction management.
+- Associate employees with departments.
+- Use DTOs to transfer data.
+- Validate incoming requests.
+- Handle errors using custom exceptions.
+- Return appropriate HTTP status codes.
+- Manage database operations using transactions.
 
 ## Project Structure
 
@@ -45,44 +44,92 @@ Base URL: `http://localhost:8080`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/employees` | Create employee |
+| POST | `/employees` | Create an employee |
 | GET | `/employees` | Get all employees |
-| GET | `/employees/{id}` | Get employee by ID |
-| PUT | `/employees/{id}` | Update employee |
-| DELETE | `/employees/{id}` | Delete employee |
+| GET | `/employees/{id}` | Get an employee by ID |
+| PUT | `/employees/{id}` | Update an employee |
+| DELETE | `/employees/{id}` | Delete an employee |
 
-## Database Configuration
+**Note:** A department must already exist in the database before creating an employee. Use its ID as `departmentId` in the request.
+
+## Example
+
+Create an employee using:
+
+`POST /employees`
+
+Request body:
+
+```json
+{
+    "name": "Ravi",
+    "departmentId": 1
+}
+```
+
+Response: `201 Created`
+
+```json
+{
+    "id": 1,
+    "name": "Ravi",
+    "departmentId": 1
+}
+```
+
+### Error Response
+
+If an employee with the requested ID doesn't exist:
+
+`GET /employees/999`
+
+Response: `404 Not Found`
+
+```json
+{
+    "timestamp": "2026-12-09T10:00:00",
+    "status": 404,
+    "error": "Not Found",
+    "message": "Employee not found: 999",
+    "path": "/employees/999",
+    "validationErrors": null
+}
+```
+
+## Database Setup
 
 1. Install PostgreSQL.
 2. Create a database named `employee_management`.
-3. Configure your database credentials in `application.properties` using `application.properties.example` as a reference.
+3. Configure the database URL, username and password in `application.properties`.
+4. Use `application.properties.example` as a reference.
 
-**Note:** The actual `application.properties` file is excluded from GitHub to protect database credentials.
+The actual `application.properties` file is excluded from GitHub to avoid exposing database credentials.
 
-## Run Locally
+Make sure a department record exists before creating an employee.
+
+## Running the Project
 
 Clone the repository:
 
 ```bash
 git clone https://github.com/ThandavaKrishna999/spring-boot-crud-api.git
-cd employee-management
+cd spring-boot-crud-api
 ```
 
-Run the application on Windows:
+Run the application:
 
 ```bash
-mvnw.cmd spring-boot:run
+mvn spring-boot:run
 ```
 
-The application runs at `http://localhost:8080`.
+The application will start at `http://localhost:8080`.
 
-## Architecture
+## Application Flow
 
 ```text
-Client → Controller → Service → Repository → Database
+Client → Controller → Service → Repository → PostgreSQL
 ```
 
 ---
 
-**Project:** Employee Management REST API  
-**Purpose:** Practising backend development with Java and Spring Boot.
+Built as a learning project to practise Java, Spring Boot, REST APIs and database integration.
