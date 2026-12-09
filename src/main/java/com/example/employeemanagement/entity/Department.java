@@ -1,6 +1,5 @@
-package com.example.employeemanagement;
+package com.example.employeemanagement.entity;
 
-import com.example.employeemanagement.entity.Employee;
 import jakarta.persistence.*;
 
 import java.util.List;

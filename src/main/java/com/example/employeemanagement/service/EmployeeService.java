@@ -6,7 +6,7 @@ import com.example.employeemanagement.exception.DepartmentNotFoundException;
 import com.example.employeemanagement.exception.EmployeeNotFoundException;
 import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.repository.EmployeeRepository;
-import com.example.employeemanagement.Department;
+import com.example.employeemanagement.entity.Department;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -65,7 +65,6 @@ public class EmployeeService {
     // Get Employee By ID
     @Transactional(readOnly = true)
     public EmployeeDTO getEmployeeById(int id) {
-
 
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException((long) id));

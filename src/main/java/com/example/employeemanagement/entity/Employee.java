@@ -1,5 +1,4 @@
 package com.example.employeemanagement.entity;
-import com.example.employeemanagement.Department;
 import jakarta.persistence.*;
 
 @Entity

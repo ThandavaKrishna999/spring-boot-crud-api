@@ -11,7 +11,14 @@ A simple REST API built with Java and Spring Boot to manage employee records. It
 - Hibernate
 - PostgreSQL
 - Maven
+- Spring Boot Actuator
 - Postman
+
+## Prerequisites
+
+- Java JDK
+- Maven
+- PostgreSQL
 
 ## Features
 
@@ -24,15 +31,23 @@ A simple REST API built with Java and Spring Boot to manage employee records. It
 - Handle errors using custom exceptions.
 - Return appropriate HTTP status codes.
 - Manage database operations using transactions.
+- Manage application configuration using `@Value` and `@ConfigurationProperties`.
+- Support different environments using Spring Profiles.
+- Configure application logging.
+- Monitor application health using Spring Boot Actuator.
 
 ## Project Structure
 
 ```text
 src/main/java/com/example/employeemanagement/
+├── config/
+│   └── AppProperties.java
 ├── controller/
 ├── service/
 ├── repository/
 ├── entity/
+│   ├── Employee.java
+│   └── Department.java
 ├── dto/
 ├── exception/
 └── EmployeeManagementApplication.java
@@ -49,6 +64,9 @@ Base URL: `http://localhost:8080`
 | GET | `/employees/{id}` | Get an employee by ID |
 | PUT | `/employees/{id}` | Update an employee |
 | DELETE | `/employees/{id}` | Delete an employee |
+| GET | `/company` | Get the company name |
+| GET | `/app-info` | Get application information |
+| GET | `/actuator/health` | Check application health |
 
 **Note:** A department must already exist in the database before creating an employee. Use its ID as `departmentId` in the request.
 
@@ -96,6 +114,35 @@ Response: `404 Not Found`
 }
 ```
 
+## Configuration and Profiles
+
+Application settings are maintained in `application.properties`.
+
+Related configuration values are grouped using `@ConfigurationProperties` in `AppProperties`.
+
+The project also supports different Spring Profiles:
+
+- `application-dev.properties`
+- `application-prod.properties`
+
+To run the application using the development profile:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+## Logging and Monitoring
+
+Application logging levels are configured in `application.properties`.
+
+The project uses SLF4J for application logging.
+
+Spring Boot Actuator is used to monitor application health.
+
+Health endpoint:
+
+`GET /actuator/health`
+
 ## Database Setup
 
 1. Install PostgreSQL.
@@ -105,7 +152,14 @@ Response: `404 Not Found`
 
 The actual `application.properties` file is excluded from GitHub to avoid exposing database credentials.
 
-Make sure a department record exists before creating an employee.
+Make sure a department record exists before creating an employee. You can create one using:
+
+```sql
+INSERT INTO departments (name)
+VALUES ('Engineering');
+```
+
+Use the generated department ID as `departmentId` when creating an employee.
 
 ## Running the Project
 
