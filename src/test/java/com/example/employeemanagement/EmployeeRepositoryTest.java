@@ -8,25 +8,24 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 @DataJpaTest
 public class EmployeeRepositoryTest{
     @Autowired
     private EmployeeRepository employeeRepository;
     @Test
-    public void probeFindAllBehavior(){
+    void testFindAll() {
+
         Employee emp = new Employee();
-        emp.setName("lol");
+        emp.setName("Krishna");
+
         employeeRepository.save(emp);
-        List<Employee> list = employeeRepository.findAll();
-        System.out.println(list.getClass().getName());
-        System.out.println(list.size());
-        try{
-            list.add(new Employee("probe"));
-            System.out.println("Add success");
-        } catch(Exception e) {
-            System.out.println(e.getClass().getName() + e.getMessage());
-        }
-        System.out.println(list.size());
-        System.out.println(employeeRepository.count());
+
+        List<Employee> employees = employeeRepository.findAll();
+
+        assertNotNull(employees);
+        assertEquals(1, employees.size());
+        assertEquals("Krishna", employees.get(0).getName());
     }
 }
