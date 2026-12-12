@@ -1,38 +1,47 @@
 # Employee Management REST API
 
-A REST API built with Java and Spring Boot to manage employee records. It uses PostgreSQL for data storage and Spring Security for authentication.
+A backend project built using Java and Spring Boot to manage employee records. It supports CRUD operations, department management, JWT authentication and PostgreSQL database integration.
 
-## Technologies
+## Technologies Used
 
 - Java
 - Spring Boot
-- Spring Web
 - Spring Data JPA
 - Hibernate
 - PostgreSQL
 - Spring Security
+- JWT
 - Maven
-- Spring Boot Actuator
-- Postman
+- JUnit 5 and Mockito
 
 ## Features
 
 - Create, view, update and delete employees.
-- Store employee data in PostgreSQL.
-- Associate employees with departments.
-- Use DTOs to transfer data.
+- Assign employees to departments.
+- Store employee and user details in PostgreSQL.
 - Validate incoming requests.
-- Handle errors using custom exceptions.
-- Return appropriate HTTP status codes.
-- Manage database operations using transactions.
-- Configure application settings using `@Value` and `@ConfigurationProperties`.
-- Support different environments using Spring Profiles.
-- Application logging and health monitoring.
-- Authenticate users using Spring Security.
-- Store user credentials in PostgreSQL.
-- Encrypt passwords using BCrypt.
-- Store user roles such as ADMIN and USER.
-- Protect API endpoints using HTTP Basic Authentication.
+- Handle exceptions and return proper HTTP status codes.
+- Use DTOs to transfer data.
+- Manage database transactions.
+- Secure endpoints using Spring Security and JWT.
+- Support ADMIN and USER roles.
+- Use BCrypt for password encryption.
+- Configure development and production profiles.
+- Monitor application health using Spring Boot Actuator.
+- Write automated tests for different application layers.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/employees` | Add an employee |
+| GET | `/employees` | Get all employees |
+| GET | `/employees/{id}` | Get employee by ID |
+| PUT | `/employees/{id}` | Update an employee |
+| DELETE | `/employees/{id}` | Delete an employee |
+| GET | `/company` | Get company name |
+| GET | `/app-info` | Get application information |
+| GET | `/actuator/health` | Check application health |
 
 ## Project Structure
 
@@ -45,75 +54,46 @@ src/main/java/com/example/employeemanagement/
 ├── entity/
 ├── dto/
 ├── exception/
+├── security/
 └── EmployeeManagementApplication.java
 ```
-
-## API Endpoints
-
-Base URL: `http://localhost:8080`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/employees` | Create an employee |
-| GET | `/employees` | Get all employees |
-| GET | `/employees/{id}` | Get an employee by ID |
-| PUT | `/employees/{id}` | Update an employee |
-| DELETE | `/employees/{id}` | Delete an employee |
-| GET | `/company` | Get company name |
-| GET | `/app-info` | Get application information |
-| GET | `/actuator/health` | Check application health |
-
-## Security
-
-The application uses Spring Security with HTTP Basic Authentication.
-
-- Users are stored in the PostgreSQL database.
-- Passwords are encrypted using BCrypt.
-- User roles are stored in the database.
-- API requests require valid authentication credentials.
-
-Authentication is handled using the HTTP `Authorization` header.
-
-Common HTTP responses:
-
-- `200 OK` – Request successful.
-- `401 Unauthorized` – Authentication required or invalid credentials.
-- `403 Forbidden` – Authenticated user does not have sufficient permissions.
 
 ## Database Setup
 
 1. Install PostgreSQL.
 2. Create a database named `employee_management`.
-3. Configure the database URL, username and password in `application.properties`.
-4. Use `application.properties.example` as a reference.
-
-Make sure a department record exists before creating an employee.
+3. Configure the database credentials in `application.properties`.
+4. Add a department before creating an employee.
 
 ```sql
 INSERT INTO departments (name)
 VALUES ('Engineering');
 ```
 
-## Configuration and Profiles
+## Authentication
 
-Application settings are maintained in `application.properties`.
+The application uses JWT authentication.
 
-Related configuration values are grouped using `@ConfigurationProperties`.
+- Users can log in to receive a JWT.
+- Passwords are stored using BCrypt encryption.
+- Different roles are supported, including ADMIN and USER.
+- Protected endpoints require a valid JWT in the Authorization header.
 
-The project supports different Spring Profiles:
+```text
+Authorization: Bearer <token>
+```
 
-- `application-dev.properties`
-- `application-prod.properties`
+## Testing
 
-## Logging and Monitoring
+Automated tests are written using JUnit 5, Mockito and MockMvc.
 
-The application uses SLF4J for logging.
+The project includes:
+- Repository tests
+- Service layer tests
+- Controller tests
+- Integration tests
 
-Spring Boot Actuator provides application health information.
-
-Health endpoint:
-
-`GET /actuator/health`
+Currently, all 21 tests are passing.
 
 ## Running the Project
 
@@ -130,26 +110,14 @@ Run the application:
 mvn spring-boot:run
 ```
 
-The application starts at:
+Run tests:
 
-`http://localhost:8080`
-
-## Application Flow
-
-```text
-Client
-  ↓
-Spring Security
-  ↓
-Controller
-  ↓
-Service
-  ↓
-Repository
-  ↓
-PostgreSQL
+```bash
+mvn test
 ```
+
+The application runs at `http://localhost:8080`.
 
 ---
 
-Built as a learning project to practise Java, Spring Boot, REST APIs, database integration and application security.
+This project was built while learning Java and Spring Boot, with a focus on REST API development, database operations, security and testing.
