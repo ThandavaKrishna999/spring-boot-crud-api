@@ -11,6 +11,9 @@ A backend project built using Java and Spring Boot to manage employee records. I
 - PostgreSQL
 - Spring Security
 - JWT
+- Lombok
+- MapStruct
+- Swagger / OpenAPI
 - Maven
 - JUnit 5 and Mockito
 
@@ -22,12 +25,15 @@ A backend project built using Java and Spring Boot to manage employee records. I
 - Validate incoming requests.
 - Handle exceptions and return proper HTTP status codes.
 - Use DTOs to transfer data.
+- Map entities to DTOs using MapStruct.
+- Reduce boilerplate code using Lombok.
 - Manage database transactions.
 - Secure endpoints using Spring Security and JWT.
 - Support ADMIN and USER roles.
 - Use BCrypt for password encryption.
 - Configure development and production profiles.
 - Monitor application health using Spring Boot Actuator.
+- Document APIs using Swagger/OpenAPI.
 - Write automated tests for different application layers.
 
 ## API Endpoints
@@ -43,6 +49,16 @@ A backend project built using Java and Spring Boot to manage employee records. I
 | GET | `/app-info` | Get application information |
 | GET | `/actuator/health` | Check application health |
 
+## API Documentation
+
+Swagger UI is available at:
+
+`http://localhost:8080/swagger-ui/index.html`
+
+Open Swagger UI to explore and test the available API endpoints.
+
+JWT authentication is supported through the Swagger Authorize button.
+
 ## Project Structure
 
 ```text
@@ -55,6 +71,7 @@ src/main/java/com/example/employeemanagement/
 ├── dto/
 ├── exception/
 ├── security/
+├── mapper/
 └── EmployeeManagementApplication.java
 ```
 
@@ -63,7 +80,8 @@ src/main/java/com/example/employeemanagement/
 1. Install PostgreSQL.
 2. Create a database named `employee_management`.
 3. Configure the database credentials in `application.properties`.
-4. Add a department before creating an employee.
+4. Configure the required JWT secret as an environment variable.
+5. Add a department before creating an employee.
 
 ```sql
 INSERT INTO departments (name)
@@ -93,7 +111,7 @@ The project includes:
 - Controller tests
 - Integration tests
 
-Currently, all 21 tests are passing.
+All 21 tests are passing.
 
 ## Running the Project
 
@@ -114,6 +132,12 @@ Run tests:
 
 ```bash
 mvn test
+```
+
+Build the application:
+
+```bash
+mvn clean package
 ```
 
 The application runs at `http://localhost:8080`.

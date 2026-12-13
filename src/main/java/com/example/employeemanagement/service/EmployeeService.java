@@ -9,6 +9,7 @@ import com.example.employeemanagement.repository.EmployeeRepository;
 import com.example.employeemanagement.entity.Department;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.example.employeemanagement.mapper.EmployeeMapper;
 
 import java.util.Collection;
 import java.util.List;
@@ -18,20 +19,19 @@ public class EmployeeService {
 
     private final EmployeeRepository employeeRepository;
     private final DepartmentRepository departmentRepository;
+    private final EmployeeMapper employeeMapper;
 
-    public EmployeeService(EmployeeRepository employeeRepository, DepartmentRepository departmentRepository) {
+    public EmployeeService(
+            EmployeeRepository employeeRepository,
+            DepartmentRepository departmentRepository,
+            EmployeeMapper employeeMapper) {
+
         this.employeeRepository = employeeRepository;
-        this.departmentRepository =departmentRepository;
+        this.departmentRepository = departmentRepository;
+        this.employeeMapper = employeeMapper;
     }
 
-    // Convert Entity to DTO
-    private EmployeeDTO convertToDTO(Employee employee) {
-        return new EmployeeDTO(
-                employee.getId(),
-                employee.getName(),
-                employee.getDepartment().getId()
-        );
-    }
+
 
     // Add Employee
     @Transactional
@@ -46,7 +46,7 @@ public class EmployeeService {
 
         Employee savedEmployee = employeeRepository.save(employee);
 
-        return convertToDTO(savedEmployee);
+        return employeeMapper.toDTO(savedEmployee);
     }
 
     // Get All Employees
@@ -57,7 +57,7 @@ public class EmployeeService {
 
 
         return employees.stream()
-                .map(this::convertToDTO)
+                .map(employeeMapper::toDTO)
                 .toList();
 
     }
@@ -69,7 +69,7 @@ public class EmployeeService {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException((long) id));
 
-        return convertToDTO(employee);
+        return employeeMapper.toDTO(employee);
     }
 
     // Update Employee

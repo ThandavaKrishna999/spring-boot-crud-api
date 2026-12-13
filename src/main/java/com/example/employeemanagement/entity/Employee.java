@@ -1,6 +1,16 @@
 package com.example.employeemanagement.entity;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Entity
 @Table(name = "employees")
 public class Employee {
@@ -14,14 +24,7 @@ public class Employee {
     @JoinColumn(name = "department_id")
     private Department department;
 
-    public Employee() {
-    }
 
-    public Employee(Integer id, String name, Department department) {
-        this.id = id;
-        this.name = name;
-        this.department = department;
-    }
 
 
     public Integer getId() {

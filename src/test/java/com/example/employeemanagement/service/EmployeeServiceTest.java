@@ -5,6 +5,7 @@ import com.example.employeemanagement.entity.Department;
 import com.example.employeemanagement.entity.Employee;
 import com.example.employeemanagement.exception.DepartmentNotFoundException;
 import com.example.employeemanagement.exception.EmployeeNotFoundException;
+import com.example.employeemanagement.mapper.EmployeeMapper;
 import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.repository.EmployeeRepository;
 
@@ -22,14 +23,18 @@ import java.util.Optional;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-
 @ExtendWith(MockitoExtension.class)
 class EmployeeServiceTest {
 
     @Mock
     private EmployeeRepository employeeRepository;
+
     @Mock
     private DepartmentRepository departmentRepository;
+
+    @Mock
+    private EmployeeMapper employeeMapper;
+
     @InjectMocks
     private EmployeeService employeeService;
 
@@ -47,6 +52,7 @@ class EmployeeServiceTest {
 
         verify(employeeRepository).findAll();
     }
+
     @Test
     void testGetAllEmployeesWithData() {
 
@@ -61,6 +67,9 @@ class EmployeeServiceTest {
         when(employeeRepository.findAll())
                 .thenReturn(List.of(employee));
 
+        when(employeeMapper.toDTO(employee))
+                .thenReturn(new EmployeeDTO(1, "Krishna", 1));
+
         Collection<EmployeeDTO> result =
                 employeeService.getAllEmployees();
 
@@ -70,6 +79,7 @@ class EmployeeServiceTest {
 
         verify(employeeRepository).findAll();
     }
+
     @Test
     void testGetEmployeeById() {
 
@@ -84,6 +94,9 @@ class EmployeeServiceTest {
         when(employeeRepository.findById(1))
                 .thenReturn(Optional.of(employee));
 
+        when(employeeMapper.toDTO(employee))
+                .thenReturn(new EmployeeDTO(1, "Krishna", 1));
+
         EmployeeDTO result = employeeService.getEmployeeById(1);
 
         assertEquals(1, result.getId());
@@ -92,6 +105,7 @@ class EmployeeServiceTest {
 
         verify(employeeRepository).findById(1);
     }
+
     @Test
     void testGetEmployeeByIdNotFound() {
 
@@ -105,6 +119,7 @@ class EmployeeServiceTest {
 
         verify(employeeRepository).findById(999);
     }
+
     @Test
     void testAddEmployee() {
 
@@ -123,6 +138,17 @@ class EmployeeServiceTest {
                     return employee;
                 });
 
+        when(employeeMapper.toDTO(any(Employee.class)))
+                .thenAnswer(invocation -> {
+                    Employee saved = invocation.getArgument(0);
+
+                    return new EmployeeDTO(
+                            saved.getId(),
+                            saved.getName(),
+                            saved.getDepartment().getId()
+                    );
+                });
+
         EmployeeDTO result = employeeService.addEmployee(dto);
 
         assertEquals(10, result.getId());
@@ -132,6 +158,7 @@ class EmployeeServiceTest {
         verify(departmentRepository).findById(1);
         verify(employeeRepository).save(any(Employee.class));
     }
+
     @Test
     void testAddEmployeeDepartmentNotFound() {
 
@@ -150,6 +177,7 @@ class EmployeeServiceTest {
         verify(employeeRepository, never())
                 .save(any(Employee.class));
     }
+
     @Test
     void testDeleteEmployee() {
 
@@ -161,6 +189,7 @@ class EmployeeServiceTest {
         verify(employeeRepository).existsById(1);
         verify(employeeRepository).deleteById(1);
     }
+
     @Test
     void testDeleteEmployeeNotFound() {
 
@@ -177,6 +206,7 @@ class EmployeeServiceTest {
         verify(employeeRepository, never())
                 .deleteById(999);
     }
+
     @Test
     void testUpdateEmployee() {
 
@@ -206,6 +236,7 @@ class EmployeeServiceTest {
 
         verify(employeeRepository).save(employee);
     }
+
     @Test
     void testUpdateEmployeeNotFound() {
 
@@ -225,6 +256,7 @@ class EmployeeServiceTest {
         verify(departmentRepository, never())
                 .findById(2);
     }
+
     @Test
     void testUpdateEmployeeDepartmentNotFound() {
 
