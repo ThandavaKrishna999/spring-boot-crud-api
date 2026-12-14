@@ -16,25 +16,22 @@ A backend project built using Java and Spring Boot to manage employee records. I
 - Swagger / OpenAPI
 - Maven
 - JUnit 5 and Mockito
+- Docker and Docker Compose
 
 ## Features
 
 - Create, view, update and delete employees.
 - Assign employees to departments.
 - Store employee and user details in PostgreSQL.
-- Validate incoming requests.
-- Handle exceptions and return proper HTTP status codes.
+- Validate requests and handle exceptions.
 - Use DTOs to transfer data.
-- Map entities to DTOs using MapStruct.
-- Reduce boilerplate code using Lombok.
-- Manage database transactions.
 - Secure endpoints using Spring Security and JWT.
 - Support ADMIN and USER roles.
-- Use BCrypt for password encryption.
 - Configure development and production profiles.
 - Monitor application health using Spring Boot Actuator.
 - Document APIs using Swagger/OpenAPI.
-- Write automated tests for different application layers.
+- Write automated tests.
+- Run the application and PostgreSQL using Docker Compose.
 
 ## API Endpoints
 
@@ -47,71 +44,32 @@ A backend project built using Java and Spring Boot to manage employee records. I
 | DELETE | `/employees/{id}` | Delete an employee |
 | GET | `/company` | Get company name |
 | GET | `/app-info` | Get application information |
-| GET | `/actuator/health` | Check application health |
 
 ## API Documentation
 
-Swagger UI is available at:
+Swagger UI:
 
 `http://localhost:8080/swagger-ui/index.html`
 
-Open Swagger UI to explore and test the available API endpoints.
-
 JWT authentication is supported through the Swagger Authorize button.
-
-## Project Structure
-
-```text
-src/main/java/com/example/employeemanagement/
-├── config/
-├── controller/
-├── service/
-├── repository/
-├── entity/
-├── dto/
-├── exception/
-├── security/
-├── mapper/
-└── EmployeeManagementApplication.java
-```
 
 ## Database Setup
 
 1. Install PostgreSQL.
 2. Create a database named `employee_management`.
-3. Configure the database credentials in `application.properties`.
-4. Configure the required JWT secret as an environment variable.
+3. Configure database credentials in `application.properties`.
+4. Configure the JWT secret.
 5. Add a department before creating an employee.
-
-```sql
-INSERT INTO departments (name)
-VALUES ('Engineering');
-```
 
 ## Authentication
 
-The application uses JWT authentication.
-
-- Users can log in to receive a JWT.
-- Passwords are stored using BCrypt encryption.
-- Different roles are supported, including ADMIN and USER.
-- Protected endpoints require a valid JWT in the Authorization header.
-
-```text
-Authorization: Bearer <token>
-```
+The application uses JWT authentication. Passwords are stored using BCrypt, and protected endpoints require a valid JWT.
 
 ## Testing
 
 Automated tests are written using JUnit 5, Mockito and MockMvc.
 
-The project includes:
-- Repository tests
-- Service layer tests
-- Controller tests
-- Integration tests
-
-All 21 tests are passing.
+The test configuration uses an H2 in-memory database.
 
 ## Running the Project
 
@@ -134,13 +92,58 @@ Run tests:
 mvn test
 ```
 
-Build the application:
+## Running with Docker
 
-```bash
-mvn clean package
+Create a `.env` file in the project root with the following configuration:
+
+```env
+POSTGRES_DB=employee_management
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=your_password
+JWT_SECRET=your_jwt_secret
 ```
 
-The application runs at `http://localhost:8080`.
+Start the application and PostgreSQL containers:
+
+```bash
+docker compose up --build -d
+```
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+View application logs:
+
+```bash
+docker compose logs app
+```
+
+Stop the containers:
+
+```bash
+docker compose down
+```
+
+PostgreSQL data is stored in a Docker volume, so it remains available when the containers are restarted or recreated.
+
+## Project Structure
+
+```text
+src/main/java/com/example/employeemanagement/
+├── config/
+├── controller/
+├── service/
+├── repository/
+├── entity/
+├── dto/
+├── exception/
+├── security/
+├── mapper/
+└── EmployeeManagementApplication.java
+```
 
 ---
 
