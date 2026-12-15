@@ -5,6 +5,7 @@ import com.example.employeemanagement.dto.EmployeeDTO;
 import com.example.employeemanagement.service.EmployeeService;
 
 import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,34 +13,43 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.Collection;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @RestController
 public class EmployeeController {
+
     private static final Logger log =
             LoggerFactory.getLogger(EmployeeController.class);
+
     @Value("${app.company-name}")
     private String companyName;
-    @GetMapping("/company")
-    public String getCompanyName(){
-        return companyName;
-    }
+
     private final AppProperties appProperties;
     private final EmployeeService employeeService;
 
-    public EmployeeController(EmployeeService employeeService, AppProperties appProperties) {
+    public EmployeeController(
+            EmployeeService employeeService,
+            AppProperties appProperties) {
+
         this.employeeService = employeeService;
-        this.appProperties=appProperties;
+        this.appProperties = appProperties;
+    }
+
+    @GetMapping("/company")
+    public String getCompanyName() {
+        return companyName;
     }
 
     @GetMapping("/app-info")
     public String getAppInfo() {
+
         log.debug("Fetching application information");
+
         return appProperties.getCompanyName() + " | "
                 + appProperties.getVersion() + " | "
                 + appProperties.getSupportEmail();
-
     }
 
     @GetMapping("/employees")
@@ -53,7 +63,8 @@ public class EmployeeController {
     }
 
     @PostMapping("/employees")
-    public ResponseEntity<EmployeeDTO> addEmployee(@Valid @RequestBody EmployeeDTO employee) {
+    public ResponseEntity<EmployeeDTO> addEmployee(
+            @Valid @RequestBody EmployeeDTO employee) {
 
         EmployeeDTO savedEmployee = employeeService.addEmployee(employee);
 
@@ -71,9 +82,13 @@ public class EmployeeController {
             @Valid @RequestBody EmployeeDTO employee) {
 
         employee.setId(id);
+
         employeeService.updateEmployee(id, employee);
 
-        return ResponseEntity.ok(employee);
+        EmployeeDTO updatedEmployee =
+                employeeService.getEmployeeById(id);
+
+        return ResponseEntity.ok(updatedEmployee);
     }
 
     @DeleteMapping("/employees/{id}")

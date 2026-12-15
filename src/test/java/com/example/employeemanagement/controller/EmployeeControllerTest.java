@@ -102,20 +102,29 @@ public class EmployeeControllerTest {
     @Test
     void testUpdateEmployee() throws Exception {
 
+        EmployeeDTO updatedEmployee = new EmployeeDTO();
+        updatedEmployee.setId(1);
+        updatedEmployee.setName("Updated Krishna");
+        updatedEmployee.setDepartmentId(2);
+
+        when(employeeService.getEmployeeById(1))
+                .thenReturn(updatedEmployee);
+
         mockMvc.perform(put("/employees/1")
                         .contentType("application/json")
                         .content("""
-                            {
-                                "name": "Updated Krishna",
-                                "departmentId": 2
-                            }
-                            """))
+                        {
+                            "name": "Updated Krishna",
+                            "departmentId": 2
+                        }
+                        """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("Updated Krishna"))
                 .andExpect(jsonPath("$.departmentId").value(2));
 
         verify(employeeService).updateEmployee(eq(1), any(EmployeeDTO.class));
+        verify(employeeService).getEmployeeById(1);
     }
     @Test
     void testDeleteEmployee() throws Exception {
